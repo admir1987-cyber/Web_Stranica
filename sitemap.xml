@@ -47,6 +47,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.kaden-digital.com/tekton.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://www.kaden-digital.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="sl" href="https://www.kaden-digital.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.kaden-digital.com/en/"/>

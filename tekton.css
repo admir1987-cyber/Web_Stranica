@@ -1988,7 +1988,7 @@ body:has(.tk-video[open]) {
   justify-content: center;
 }
 
-/* NOGA: logotip, povezave in pravne povezave v vrsti, pod njimi avtor in oznake blagovnih znamk. */
+/* NOGA: v prvi vrsti logotip, pod njim vse povezave v eni vrsti, spodaj avtor in oznake blagovnih znamk. */
 .tk-noga {
   background: rgba(9, 9, 11, 0.88);
   border-top: 1px solid rgba(242, 242, 242, 0.12);
@@ -1998,22 +1998,23 @@ body:has(.tk-video[open]) {
   width: 100%;
   max-width: var(--tk-container-max);
   margin: 0 auto;
-  padding: clamp(28px, 3vw, 80px) var(--tk-gutter);
-}
-
-.tk-noga-vrh {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: start;
-  gap: clamp(24px, 4vw, 120px);
+  padding: clamp(20px, 2vw, 52px) var(--tk-gutter) clamp(14px, 1.2vw, 32px);
 }
 
 .tk-noga-meni {
   display: flex;
-  flex-direction: column;
-  gap: clamp(8px, 0.7vw, 18px);
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 2vw, 52px);
+  margin-top: clamp(12px, 1vw, 26px);
   font-size: clamp(15px, 1.05vw, 27px);
   color: var(--tk-muted);
+}
+
+/* E-pošta je na desni strani vrste in zlata, da izstopa od navadnih povezav. */
+.tk-noga-posta {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--tk-gold);
 }
 
 .tk-noga-meni a,
@@ -2025,9 +2026,9 @@ body:has(.tk-video[open]) {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px clamp(20px, 3vw, 80px);
-  margin-top: clamp(24px, 2.4vw, 64px);
-  padding-top: clamp(16px, 1.4vw, 36px);
+  gap: 6px clamp(20px, 3vw, 80px);
+  margin-top: clamp(14px, 1.2vw, 32px);
+  padding-top: clamp(10px, 0.9vw, 24px);
   font-size: clamp(13px, 0.9vw, 23px);
   line-height: 1.4;
   color: var(--tk-muted);
@@ -2050,12 +2051,16 @@ body:has(.tk-video[open]) {
   .tk-noga-dno a:hover {
     color: var(--tk-gold);
   }
+
+  .tk-noga-meni .tk-noga-posta:hover {
+    color: var(--tk-gold-light);
+  }
 }
 
-/* Tablica in telefon: noga eno pod drugim. */
+/* Telefon in ozka tablica: e-pošta ostane ob levem robu, ko se vrsta prelomi. */
 @media (max-width: 800px) {
-  .tk-noga-vrh {
-    grid-template-columns: minmax(0, 1fr);
+  .tk-noga-posta {
+    margin-left: 0;
   }
 }
 

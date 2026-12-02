@@ -1063,6 +1063,66 @@ body {
   margin: 4px 0 var(--space-sm);
 }
 
+/* PRIMER IZ PRAKSE — ena široka kartica, slika levo, besedilo desno. */
+.primer-mreza {
+  grid-template-columns: 1fr;
+}
+
+.primer-kartica {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+/* Slika in besedilo ostaneta nad leskom, ki ga kartica dobi ob nagibu. */
+.primer-slika,
+.primer-besedilo {
+  position: relative;
+  z-index: 1;
+}
+
+.primer-slika img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* Znacka je narejena za zeleno kartico, na beli bi bila nevidna, zato dobi barvo cipov. */
+.primer-besedilo .paket-znacka {
+  margin-bottom: 10px;
+  color: #4E6034;
+  background-color: #EDF1E4;
+  border-color: transparent;
+}
+
+.primer-kartica .service-desc,
+.primer-kartica .service-checklist {
+  padding-left: 0;
+}
+
+.primer-kartica .service-desc {
+  font-size: 16px;
+}
+
+.primer-kartica .service-checklist {
+  margin-bottom: var(--space-sm);
+}
+
+.primer-gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .primer-kartica {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
 /* SKLAD NAPRAV — trije renderi na treh globinah v skupnem prostoru. */
 .hero-stack {
   /* container-type: size da napravam mero glede na visino prostora,

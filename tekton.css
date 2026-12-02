@@ -124,6 +124,24 @@ a:focus-visible {
   border-radius: 4px;
 }
 
+/* Povezava za preskok glave. Vidna je samo kadar nanjo pridete s tipko Tab. */
+.tk-preskok {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  background: var(--tk-gold);
+  color: var(--tk-bg);
+  font-weight: 700;
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+
+.tk-preskok:focus {
+  transform: translateY(0);
+}
+
 /* POZADINA STRANI: fotografija iz heroja ostane za vso stranjo, bleda in za besedilom. Ob drsenju se počasi pomika proti načrtom na tleh (tekton.js). */
 .tk-pozadina {
   position: fixed;
@@ -160,6 +178,7 @@ a:focus-visible {
   left: 0;
   right: 0;
   z-index: 20;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tk-header-in {
@@ -171,6 +190,7 @@ a:focus-visible {
   max-width: var(--tk-container-max);
   margin: 0 auto;
   padding: var(--tk-space-sm) var(--tk-gutter);
+  transition: padding 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .tk-logo {
@@ -183,6 +203,7 @@ a:focus-visible {
   display: block;
   width: clamp(48px, 3.8vw, 96px);
   height: auto;
+  transition: width 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .tk-logo-tekst {
@@ -266,18 +287,6 @@ a:focus-visible {
 }
 
 /* GLAVA OB DRSENJU (tekton.js doda razred tk-skrol): glava se zmanjša, dobi temno ozadje in rumeni gumb za prenos. */
-.tk-header {
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.tk-header-in {
-  transition: padding 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.tk-logo img {
-  transition: width 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
 .tk-logo-ime,
 .tk-logo-pod {
   transition: font-size 0.2s cubic-bezier(0.23, 1, 0.32, 1);
@@ -1324,6 +1333,10 @@ body:has(.tk-video[open]) {
 }
 
 .tk-komu-kartica {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(12px, 1vw, 26px);
   padding: clamp(20px, 2vw, 52px) clamp(20px, 2.2vw, 60px);
   background: #121215;
   border: 1px solid rgba(247, 212, 89, 0.32);
@@ -1397,13 +1410,6 @@ body:has(.tk-video[open]) {
 }
 
 /* Za koga v enem zaslonu: znak je ob naslovu kartice, na računalniku je odsek v dveh stolpcih (levo naslov, Za koga ni in gumb, desno kartice). */
-.tk-komu-kartica {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(12px, 1vw, 26px);
-}
-
 .tk-komu-kartica h3 {
   margin-top: 0;
 }

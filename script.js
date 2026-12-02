@@ -679,7 +679,7 @@ if (projektneKartice.length) {
       <div class="project-features">${stolpec(0, pol)}${stolpec(pol, p.tocke.length)}</div>
       <div class="modal-actions">
         <a href="#contact" class="btn btn-primary">${jez('Ask about this project', 'Vprašajte o tem projektu')}</a>
-        ${p.stran ? `<a href="${p.stran}" class="btn btn-secondary">${jez(p.stranEn, p.stranSlo)}</a>` : ''}
+        ${p.stran ? `<a href="${p.stran}" class="btn btn-secondary" target="_blank" rel="noopener">${jez(p.stranEn, p.stranSlo)}</a>` : ''}
         ${p.povezava ? `<a href="${p.povezava}" class="btn btn-secondary btn-ikona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p.ikona}</svg><span>${jez(p.povezavaEn, p.povezavaSlo)}</span></a>` : ''}
       </div>
     `;

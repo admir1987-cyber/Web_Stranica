@@ -1963,6 +1963,102 @@ body:has(.tk-video[open]) {
   }
 }
 
+/* ZAVRŠNI POZIV: na sredini, z mehkim zlatim sijajem za besedilom. */
+.tk-konec {
+  background: radial-gradient(ellipse at 50% 55%, rgba(247, 212, 89, 0.1), transparent 65%);
+}
+
+.tk-konec-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(56px, 7vw, 180px);
+  text-align: center;
+}
+
+.tk-konec .tk-h2 {
+  font-size: clamp(30px, 3.6vw, 96px);
+}
+
+.tk-konec .tk-besedilo {
+  max-width: 34em;
+}
+
+.tk-konec .tk-hero-gumba {
+  justify-content: center;
+}
+
+/* NOGA: logotip, povezave in pravne povezave v vrsti, pod njimi avtor in oznake blagovnih znamk. */
+.tk-noga {
+  background: rgba(9, 9, 11, 0.88);
+  border-top: 1px solid rgba(242, 242, 242, 0.12);
+}
+
+.tk-noga-in {
+  width: 100%;
+  max-width: var(--tk-container-max);
+  margin: 0 auto;
+  padding: clamp(28px, 3vw, 80px) var(--tk-gutter);
+}
+
+.tk-noga-vrh {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(24px, 4vw, 120px);
+}
+
+.tk-noga-meni {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.7vw, 18px);
+  font-size: clamp(15px, 1.05vw, 27px);
+  color: var(--tk-muted);
+}
+
+.tk-noga-meni a,
+.tk-noga-dno a {
+  transition: color 0.15s ease;
+}
+
+.tk-noga-dno {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px clamp(20px, 3vw, 80px);
+  margin-top: clamp(24px, 2.4vw, 64px);
+  padding-top: clamp(16px, 1.4vw, 36px);
+  font-size: clamp(13px, 0.9vw, 23px);
+  line-height: 1.4;
+  color: var(--tk-muted);
+  border-top: 1px solid rgba(242, 242, 242, 0.08);
+}
+
+.tk-noga-dno p {
+  margin: 0;
+}
+
+.tk-noga-dno a {
+  color: var(--tk-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(247, 212, 89, 0.5);
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tk-noga-meni a:hover,
+  .tk-noga-dno a:hover {
+    color: var(--tk-gold);
+  }
+}
+
+/* Tablica in telefon: noga eno pod drugim. */
+@media (max-width: 800px) {
+  .tk-noga-vrh {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tk-nav a,
   .tk-faq,

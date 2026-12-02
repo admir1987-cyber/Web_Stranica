@@ -1903,6 +1903,66 @@ body:has(.tk-video[open]) {
   }
 }
 
+/* O AVTORJU: fotografija levo, besedilo v prvi osebi desno. */
+.tk-avtor-mreza {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 120px);
+}
+
+.tk-avtor-slika {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 22%;
+  margin-inline: auto;
+  border: 1px solid rgba(247, 212, 89, 0.32);
+  border-radius: clamp(14px, 1.4vw, 36px);
+  box-shadow: 0 clamp(14px, 1.4vw, 36px) clamp(30px, 3vw, 80px) rgba(0, 0, 0, 0.55);
+}
+
+.tk-avtor .tk-besedilo a {
+  font-weight: 600;
+  color: var(--tk-text);
+  text-decoration: underline;
+  text-decoration-color: rgba(247, 212, 89, 0.5);
+  text-underline-offset: 0.25em;
+  transition: color 0.15s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tk-avtor .tk-besedilo a:hover {
+    color: var(--tk-gold);
+  }
+}
+
+/* Nizek zaslon računalnika: manj praznine nad in pod odsekom, da stane v en zaslon. */
+@media (min-width: 901px) and (max-height: 800px) {
+  .tk-avtor .tk-sekcija-in {
+    padding-block: 40px;
+  }
+
+  .tk-avtor-slika {
+    max-width: min(420px, calc((100svh - 80px) * 0.8));
+  }
+}
+
+/* Tablica in telefon: fotografija manjša nad besedilom. */
+@media (max-width: 900px) {
+  .tk-avtor-mreza {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-avtor-slika {
+    max-width: clamp(180px, 40vw, 280px);
+    margin-inline: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tk-nav a,
   .tk-faq,

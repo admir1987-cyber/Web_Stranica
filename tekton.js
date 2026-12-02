@@ -20,6 +20,21 @@
 })();
 
 
+/* TEKTON: ko se stran premakne, se glava zmanjša, dobi temno ozadje in pokaže gumb za prenos. */
+(function () {
+  const glava = document.querySelector('.tk-header');
+
+  if (!glava) return;
+
+  function preveri() {
+    glava.classList.toggle('tk-skrol', window.scrollY > 24);
+  }
+
+  window.addEventListener('scroll', preveri, { passive: true });
+  preveri();
+})();
+
+
 /* TEKTON: ozadje strani je ista fotografija kot v heroju. Ob drsenju se počasi pomika navzdol, proti načrtom na tleh. */
 (function () {
   const slika = document.querySelector('.tk-pozadina-slika');
@@ -143,7 +158,9 @@
 
     const mesto = odsek.getBoundingClientRect();
     const pot = mesto.height - okno.offsetHeight;
-    const delez = pot > 0 ? Math.min(1, Math.max(0, -mesto.top / pot)) : 0;
+    /* Okno se zalepi pod glavo, zato se pot šteje od njenega roba. */
+    const odmik = parseFloat(getComputedStyle(okno).top) || 0;
+    const delez = pot > 0 ? Math.min(1, Math.max(0, (odmik - mesto.top) / pot)) : 0;
     /* Zadnja kartica ostane nekaj časa vidna. */
     const p = Math.min(koraki.length - 1, delez * (koraki.length - 1) * 1.12);
 
@@ -234,7 +251,9 @@
 
     const mesto = oder.getBoundingClientRect();
     const pot = mesto.height - okno.offsetHeight;
-    const delez = pot > 0 ? Math.min(1, Math.max(0, -mesto.top / pot)) : 0;
+    /* Okno se zalepi pod glavo, zato se pot šteje od njenega roba. */
+    const odmik = parseFloat(getComputedStyle(okno).top) || 0;
+    const delez = pot > 0 ? Math.min(1, Math.max(0, (odmik - mesto.top) / pot)) : 0;
     /* Zadnja kartica ostane nekaj časa vidna. */
     const p = Math.min(kartice.length - 1, delez * (kartice.length - 1) * 1.12);
     const trenutna = Math.min(kartice.length - 1, Math.floor(p + 0.5));

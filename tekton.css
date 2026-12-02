@@ -87,12 +87,21 @@
   --tk-gutter: clamp(20px, 4vw, 102px);
   --tk-space-sm: clamp(16px, 1.4vw, 36px);
   --tk-glava-v: calc(clamp(48px, 3.8vw, 96px) + 2 * var(--tk-space-sm));
+
+  /* Glava ob drsenju je nižja. Ta višina je odmik za lepljive odseke in za povezave na odseke. */
+  --tk-glava-sk-slika: clamp(36px, 2.8vw, 72px);
+  --tk-glava-sk-pad: clamp(8px, 0.6vw, 16px);
+  --tk-glava-skrol: calc(var(--tk-glava-sk-slika) + 2 * var(--tk-glava-sk-pad));
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: var(--tk-glava-skrol);
 }
 
 body {
@@ -144,13 +153,13 @@ a:focus-visible {
   background: linear-gradient(90deg, rgba(9, 9, 11, 0.6) 0%, rgba(9, 9, 11, 0.3) 55%, rgba(9, 9, 11, 0) 100%);
 }
 
-/* GLAVA: logotip levo, povezave na sredini, FAQ desno. Leži čez zgornji del slike v heroju, zato med njima ni črte. */
+/* GLAVA: logotip levo, povezave na sredini, FAQ in gumb za prenos desno. Na vrhu leži čez zgornji del slike v heroju, zato med njima ni črte. Ob drsenju ostane zgoraj, nižja in s temnim ozadjem. */
 .tk-header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: 20;
 }
 
 .tk-header-in {
@@ -253,6 +262,105 @@ a:focus-visible {
 
   .tk-gumb:hover {
     background-color: var(--tk-gold-light);
+  }
+}
+
+/* GLAVA OB DRSENJU (tekton.js doda razred tk-skrol): glava se zmanjša, dobi temno ozadje in rumeni gumb za prenos. */
+.tk-header {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tk-header-in {
+  transition: padding 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tk-logo img {
+  transition: width 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tk-logo-ime,
+.tk-logo-pod {
+  transition: font-size 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tk-header-desno {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.4vw, 36px);
+}
+
+.tk-glava-gumb {
+  gap: clamp(7px, 0.5vw, 13px);
+  padding: clamp(5px, 0.35vw, 9px) clamp(12px, 0.9vw, 23px);
+  font-size: clamp(14px, 0.95vw, 24px);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s ease;
+}
+
+.tk-glava-gumb img {
+  display: block;
+  width: auto;
+  height: clamp(16px, 1.15vw, 29px);
+}
+
+.tk-skrol {
+  background: rgba(9, 9, 11, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(242, 242, 242, 0.1);
+}
+
+.tk-skrol .tk-header-in {
+  padding-block: var(--tk-glava-sk-pad);
+}
+
+.tk-skrol .tk-logo img {
+  width: var(--tk-glava-sk-slika);
+}
+
+.tk-skrol .tk-logo-ime {
+  font-size: clamp(22px, 1.7vw, 44px);
+}
+
+.tk-skrol .tk-logo-pod {
+  font-size: clamp(9px, 0.65vw, 17px);
+}
+
+.tk-skrol .tk-glava-gumb {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, visibility 0s, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s ease;
+}
+
+.tk-nav a,
+.tk-logo-pod {
+  white-space: nowrap;
+}
+
+/* Tablica: povezave v glavi se skrijejo, da je prostor za logotip, FAQ in gumb Prenesi iz Google Play. */
+@media (max-width: 900px) {
+  .tk-nav {
+    display: none;
+  }
+}
+
+/* Na telefonu gumb za prenos daje vrstica pri dnu zaslona. */
+@media (max-width: 720px) {
+  .tk-glava-gumb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-header,
+  .tk-header-in,
+  .tk-logo img,
+  .tk-logo-ime,
+  .tk-logo-pod,
+  .tk-glava-gumb {
+    transition: none;
   }
 }
 
@@ -732,7 +840,7 @@ body:has(.tk-video[open]) {
 
 .tk-korak {
   position: sticky;
-  top: calc(var(--tk-korak-vrh) + var(--i, 0) * var(--tk-korak-zamik));
+  top: calc(var(--tk-glava-skrol) + var(--tk-korak-vrh) + var(--i, 0) * var(--tk-korak-zamik));
 }
 
 .tk-korak:nth-child(2) {
@@ -906,10 +1014,10 @@ body:has(.tk-video[open]) {
 
 .tk-koraki-aktivno .tk-sekcija-in {
   position: sticky;
-  top: 0;
+  top: var(--tk-glava-skrol);
   display: flex;
   flex-direction: column;
-  height: 100svh;
+  height: calc(100svh - var(--tk-glava-skrol));
   padding-top: clamp(16px, 3svh, 48px);
   padding-bottom: clamp(16px, 3svh, 48px);
 }
@@ -1081,11 +1189,11 @@ body:has(.tk-video[open]) {
 
 .tk-zna-aktivno .tk-zna-okno {
   position: sticky;
-  top: 0;
+  top: var(--tk-glava-skrol);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  height: 100svh;
+  height: calc(100svh - var(--tk-glava-skrol));
 }
 
 /* Naslov je v istem oknu kot kartice, zato je cel odsek viden naenkrat. */

@@ -694,7 +694,10 @@ if (projektneKartice.length) {
   }
 
   projektneKartice.forEach((k) => {
-    k.addEventListener('click', () => odpriProjekt(k.dataset.project));
+    k.addEventListener('click', (e) => {
+      if (e.target.closest('.project-link')) return;
+      odpriProjekt(k.dataset.project);
+    });
   });
 
   /* Kdor ima animacije izklopljene, dobi kartici takoj. */
@@ -724,6 +727,7 @@ gumbneKartice.forEach((k) => {
   k.setAttribute('tabindex', '0');
 
   k.addEventListener('keydown', (e) => {
+    if (e.target !== k) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       k.click();

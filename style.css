@@ -1413,7 +1413,36 @@ body {
   align-items: center;
   gap: 7px;
   margin-top: auto;
+  padding-.project-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  min-height: calc(2.6em + var(--space-xs) + 1px);
   padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-border);
+  font-size: clamp(13px, 0.9vw, 22px);
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.project-more > span {
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-more > span {
+  opacity: 1;
+}
+
+/* Gumb na desni strani spodnje vrstice (kartica Tekton). */
+.project-more .project-link {
+  margin-left: auto;
+  padding: 0.45em 1.1em;
+  font-size: inherit;
+  white-space: nowrap;
+}top: var(--space-xs);
   border-top: 1px solid var(--color-border);
   font-size: clamp(13px, 0.9vw, 22px);
   font-weight: 500;

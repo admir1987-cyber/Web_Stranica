@@ -35,4 +35,5 @@ Measured with PageSpeed Insights, September 2026.
 * `razvojmobilnihaplikacij.html` — mobile app development
 * `skripteinavtomatizacija.html` — scripts and automation
 * `3dspletnestrani.html` — 3D and interactive websites
+* `tekton.html` — landing page of the Tekton construction diary app (Slovenian only, with `tekton.css` and `tekton.js`)
 * `zasebnost.html` — privacy policy

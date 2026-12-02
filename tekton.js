@@ -341,7 +341,7 @@
 })();
 
 
-/* TEKTON: gumb "Poglej, kako deluje" odpre video v oknu čez stran. */
+/* TEKTON: gumb "Poglejte, kako deluje" odpre video v oknu čez stran. */
 (function () {
   const gumb = document.getElementById('odpri-video');
   const okno = document.getElementById('tk-video');

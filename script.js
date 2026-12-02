@@ -574,30 +574,6 @@ const projektneKartice = document.querySelectorAll('.project-card');
 if (projektneKartice.length) {
   /* Vsebina obeh projektov na enem mestu, v obeh jezikih. */
   const projekti = {
-    tekton: {
-      naslov: 'Tekton',
-      povezava: 'https://play.google.com/store/apps/details?id=com.tekton.app',
-      povezavaEn: 'Open on Google Play',
-      povezavaSlo: 'Odprite v trgovini Google Play',
-      stran: '/tekton.html',
-      stranEn: 'Website of the app (in Slovenian)',
-      stranSlo: 'Spletna stran aplikacije',
-      ikona: '<path fill="#00A0FF" d="M1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924z"/><path fill="#00F076" d="M13.544 10.989l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973z"/><path fill="#FFCE00" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594z"/><path fill="#FF3A44" d="M13.544 13.056l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/>',
-      oznakaEn: 'Construction Diary App',
-      oznakaSlo: 'Aplikacija za gradbeni dnevnik',
-      opisEn: 'Tekton is an AI app for Android that automates the construction site diary, built for site managers and smaller construction firms who lose the end of every shift to paperwork. The site manager simply describes what was done on site, and Tekton turns it into a structured daily sheet of the construction diary that can be saved as a PDF, printed and signed on paper. The sheet is ready in a few minutes, the photos from the site stay on the manager\'s phone, and the diary stays on file as evidence if a dispute comes up later.',
-      opisSlo: 'Tekton je AI aplikacija za Android, ki avtomatizira gradbeni dnevnik. Namenjena je vodjem gradbišč in manjšim gradbenim podjetjem, ki ob koncu vsake izmene izgubijo čas s papirologijo. Vodja gradbišča preprosto pove, kaj je bilo narejeno, Tekton pa to spremeni v strukturiran dnevni list gradbenega dnevnika, ki ga je mogoče shraniti kot PDF, natisniti in podpisati na papirju. Dnevni list je pripravljen v nekaj minutah, fotografije z gradbišča pa ostanejo v vodjevem telefonu, dnevnik pa ostane shranjen kot dokaz, če pozneje pride do spora.',
-      tocke: [
-        ['AI integration (Google Gemini)', 'AI integracija (Google Gemini)'],
-        ['Voice input instead of typing', 'Glasovni vnos namesto tipkanja'],
-        ['Automatic PDF reports', 'Samodejna PDF poročila'],
-        ['Projects and daily sheets synced in the cloud', 'Projekti in dnevni listi so sinhronizirani v oblaku'],
-        ['Multi-device, multi-project support', 'Podpora za več naprav in projektov'],
-        ['Secure user authentication', 'Varna avtentikacija uporabnikov'],
-        ['Support for 6 languages', 'Podpora za 6 jezikov'],
-        ['Day-by-day view, ready evidence if disputes arise', 'Pregled po dnevih, pripravljen dokaz ob morebitnem sporu']
-      ]
-    },
     kaden: {
       naslov: 'Kaden Digital',
       povezava: 'https://github.com/admir1987-cyber/Web_Stranica',
@@ -679,7 +655,6 @@ if (projektneKartice.length) {
       <div class="project-features">${stolpec(0, pol)}${stolpec(pol, p.tocke.length)}</div>
       <div class="modal-actions">
         <a href="#contact" class="btn btn-primary">${jez('Ask about this project', 'Vprašajte o tem projektu')}</a>
-        ${p.stran ? `<a href="${p.stran}" class="btn btn-secondary" target="_blank" rel="noopener">${jez(p.stranEn, p.stranSlo)}</a>` : ''}
         ${p.povezava ? `<a href="${p.povezava}" class="btn btn-secondary btn-ikona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p.ikona}</svg><span>${jez(p.povezavaEn, p.povezavaSlo)}</span></a>` : ''}
       </div>
     `;
@@ -694,10 +669,7 @@ if (projektneKartice.length) {
   }
 
   projektneKartice.forEach((k) => {
-    k.addEventListener('click', (e) => {
-      if (e.target.closest('.project-link')) return;
-      odpriProjekt(k.dataset.project);
-    });
+    k.addEventListener('click', () => odpriProjekt(k.dataset.project));
   });
 
   /* Kdor ima animacije izklopljene, dobi kartici takoj. */
@@ -718,7 +690,8 @@ if (projektneKartice.length) {
 }
 
 /* TIPKOVNICA — kartice se odprejo tudi brez miske. */
-const gumbneKartice = document.querySelectorAll('.service-card, .project-card');
+/* Kartica Tekton je prava povezava, tipkovnico razume sama, zato jo tu preskocimo. */
+const gumbneKartice = document.querySelectorAll('.service-card, .project-card:not([href])');
 const okno = document.getElementById('serviceModal');
 
 gumbneKartice.forEach((k) => {
@@ -727,7 +700,6 @@ gumbneKartice.forEach((k) => {
   k.setAttribute('tabindex', '0');
 
   k.addEventListener('keydown', (e) => {
-    if (e.target !== k) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       k.click();
